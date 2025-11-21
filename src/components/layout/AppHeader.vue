@@ -15,20 +15,20 @@ import { History, Lock, Settings, CircleCheck } from 'lucide-vue-next';
         <span>API - DeepSeek-R1</span>
       </div>
 
-      <botton class="flex items-center gap-1.5 px-3 py-1.5 text-gray-600 hover:bg-gray-100 rounded-md text-sm transition-colors">
+      <button class="flex items-center gap-1.5 px-3 py-1.5 text-gray-600 hover:bg-gray-100 rounded-md text-sm transition-colors">
         <History class="w-4 h-4" />
         <span>历史记录</span>
-      </botton>
+      </button>
 
-      <botton class="flex items-center gap-1.5 px-3 py-1.5 text-gray-600 hover:bg-gray-100 rounded-md text-sm transition-colors">
+      <button class="flex items-center gap-1.5 px-3 py-1.5 text-gray-600 hover:bg-gray-100 rounded-md text-sm transition-colors">
         <Lock class="w-4 h-4" />
         <span>访问密码</span>
-      </botton>
+      </button>
 
-      <botton class="flex items-center gap-1.5 px-3 py-1.5 text-gray-900 text-white hover:bg-gray-800 rounded-md text-sm transition-colors">
+      <button class="flex items-center gap-1.5 px-3 py-1.5 text-gray-900 text-white hover:bg-gray-800 rounded-md text-sm transition-colors">
         <Settings class="w-4 h-4" />
         <span>设置</span>
-      </botton>
+      </button>
     </div>
   </header>
 </template>
