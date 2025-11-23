@@ -6,10 +6,12 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sync": "git add . && git commit -m 'update: auto sync' && git push"
   },
   "dependencies": {
     "lucide-vue-next": "^0.554.0",
+    "pinia": "^3.0.4",
     "vue": "^3.5.24"
   },
   "devDependencies": {
