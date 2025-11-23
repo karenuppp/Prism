@@ -1,9 +1,14 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Sparkles } from 'lucide-vue-next';
+import { Sparkles, Eraser, Wand2, Play } from 'lucide-vue-next';
 
 const activeTab = ref<'text' | 'file' | 'image'>('text');
 const promptText = ref('')
+const generatedCode = ref(`<mxfile>
+  <diagram id="mock-diagram">
+    <!-- 这里是生成的代码 -->
+  </diagram>
+</mxfile>`);
 </script>
 
 <template>
@@ -30,11 +35,7 @@ const promptText = ref('')
       </button>
     </div>
 
-    <div class="flex-1 p-4">
-      <p class="text-sm text-gray-500">当前选择：{{ activeTab }}</p>
-    </div>
-
-    <div class="flex=1 flex flex-col p-4 overflow-hidden">
+    <div class="flex-1 flex flex-col p-4 overflow-hidden">
       <div class="mb-4">
         <div class="relative">
           <textarea
@@ -43,12 +44,32 @@ const promptText = ref('')
             class="w-full h-32 p-3 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
           ></textarea>
 
-          <button class="absolute bottom-3 right-3 p-1.5 bg-gray-900 text-white rounded-md hove:bg-gray-700 transition-colors">
-            <Sparkles class="w-4 h-4 />
+          <button class="absolute bottom-3 right-3 p-1.5 bg-gray-900 text-white rounded-md hover:bg-gray-700 transition-colors">
+            <Sparkles class="w-4 h-4" />
           </button>
 
         </div>
       </div>
+    </div>
+    <div class="grid grid-cols-4 gap-2 mb-4">
+        <div class="col-span-1 flex flex-col items-center justify-center p-2 bg-gray-50 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-100 cursor-pointer transition-colors">
+          <span class="text-xs font-medium">生成的代码</span>
+        </div>
+        <button class="col-span-1 flex flex-col items-center justify-center p-2 bg-white rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors">
+          <Eraser class="w-4 h-4 mb-1" />
+          <span class="text-xs">清除</span>
+        </button>
+        <button class="col-span-1 flex flex-col items-center justify-center p-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors shadow-sm">
+          <Wand2 class="w-4 h-4 mb-1" />
+          <span class="text-xs">优化</span>
+        </button>
+        <button class="col-span-1 flex flex-col items-center justify-center p-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors shadow-sm">
+          <Play class="w-4 h-4 mb-1" />
+          <span class="text-xs">应用</span>
+        </button>
+    </div>
+    <div class="flex-1 bg-gray-50 rounded-lg border border-gray-200 p-3 overflow-auto font-mono text-xs text-gray-600">
+      <pre>{{ generatedCode }}</pre>
     </div>
   </aside>
 </template>
