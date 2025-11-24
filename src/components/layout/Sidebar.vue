@@ -4,6 +4,35 @@ import { Sparkles, Eraser, Wand2, Play } from 'lucide-vue-next';
 
 const activeTab = ref<'text' | 'file' | 'image'>('text');
 const promptText = ref('')
+const isGenerating = ref(false);
+const handleGenerate = async () => {
+  if (!promptText.value.trime()) return;
+
+  isGenerating.value = true;
+  try {
+    const response = await fetch('/generate', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        prompt: promptText.value,
+        provider: 'deepseek-r1'
+      }),
+    });
+
+    const data = await response.json();
+    if (data.xml_code) {
+      generatedCode.value = data.xml_code;
+    }
+  } catch (error) {
+    console.error('生成失败：', error);
+    alert('生成失败，请联系管理员');
+  } finally {
+    isGenerating.value = false;
+  }
+};
+
 const generatedCode = ref(`<mxfile>
   <diagram id="mock-diagram">
     <!-- 这里是生成的代码 -->
@@ -46,7 +75,10 @@ const generatedCode = ref(`<mxfile>
             class="w-full h-32 p-3 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
           ></textarea>
 
-          <button class="absolute bottom-3 right-3 p-1.5 bg-gray-900 text-white rounded-md hover:bg-gray-700 transition-colors">
+          <button 
+            @click="handleGenerate"
+            :disabled="isGenerating"
+            class="absolute bottom-3 right-3 p-1.5 bg-gray-900 text-white rounded-md hover:bg-gray-700 transition-colors">
             <Sparkles class="w-4 h-4" />
           </button>
 
