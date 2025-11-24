@@ -25,7 +25,7 @@ import { History, Lock, Settings, CircleCheck } from 'lucide-vue-next';
         <span>访问密码</span>
       </button>
 
-      <button class="flex items-center gap-1.5 px-3 py-1.5 text-gray-900 text-white hover:bg-gray-800 rounded-md text-sm transition-colors">
+      <button class="flex items-center gap-1.5 px-3 py-1.5 text-gray-900 hover:text-white hover:bg-gray-800 rounded-md text-sm transition-colors">
         <Settings class="w-4 h-4" />
         <span>设置</span>
       </button>

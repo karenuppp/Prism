@@ -25,12 +25,14 @@ const generatedCode = ref(`<mxfile>
         @click="activeTab = 'file'"
         :class="['flex-1 py-3 text-sm font-medium border-b-2 transition-colors',
           activeTab === 'file' ? 'border-gray-900 text-gray-900' : 'border-transparent text-gray-500 hover:text-gray-700']"
+      >
         文件上传
       </button>
       <button
         @click="activeTab = 'image'"
         :class="['flex-1 py-3 text-sm font-medium border-b-2 transition-colors',
           activeTab === 'image' ? 'border-gray-900 text-gray-900' : 'border-transparent text-gray-500 hover:text-gray-700']"
+      >
         图片上传
       </button>
     </div>
@@ -51,10 +53,7 @@ const generatedCode = ref(`<mxfile>
         </div>
       </div>
     </div>
-    <div class="grid grid-cols-4 gap-2 mb-4">
-        <div class="col-span-1 flex flex-col items-center justify-center p-2 bg-gray-50 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-100 cursor-pointer transition-colors">
-          <span class="text-xs font-medium">生成的代码</span>
-        </div>
+    <div class="grid grid-cols-3 gap-2 mb-4">
         <button class="col-span-1 flex flex-col items-center justify-center p-2 bg-white rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors">
           <Eraser class="w-4 h-4 mb-1" />
           <span class="text-xs">清除</span>
