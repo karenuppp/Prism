@@ -1,18 +1,35 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue';
+import { useAppStore } from '../../stores/appStore';
 
+const store = useAppStore();
 const iframeRef = ref<HTMLIFrameElement | null>(null);
+
 const handleMessage = (event: MessageEvent) => {
   if (!event.data) return;
   try {
     const msg = JSON.parse(event.data);
     if (msg.event === 'init') {
       console.log('Draw.io 初始化完成！');
+    } else if (msg.event === 'autosave' || msg.event === 'save') {
+      if (msg.xml) {
+        store.generatedCode = msg.xml;
+      }
     }
   } catch (e) {
     return;
   }
 };
+
+watch(() => store.generatedCode, (newXml) => {
+  if (newXml && iframeRef.value && iframeRef.value.contentWindow) {
+    iframeRef.value.contentWindow.postMessage(JSON.stringify({
+      action: 'load',
+      xml: newXml,
+      autosave: 1
+    }), '*');
+  }
+});
 
 onMounted(() => {
   window.addEventListener('message', handleMessage);
@@ -32,5 +49,3 @@ onUnmounted(() => {
     ></iframe>
   </main>
 </template>
-
-
