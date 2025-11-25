@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { Sparkles, Eraser, Wand2, Play } from 'lucide-vue-next';
+import { useAppStore} from '../../stores/appStore';
+
 
 const activeTab = ref<'text' | 'file' | 'image'>('text');
-const promptText = ref('')
-const isGenerating = ref(false);
-const handleGenerate = async () => {
-  if (!promptText.value.trime()) return;
+const store = useAppStore();
 
-  isGenerating.value = true;
+const handleGenerate = async () => {
+  if (!store.promptText.trim()) return;
+
+  store.startGeneration();
   try {
     const response = await fetch('/generate', {
       method: 'POST',
@@ -16,28 +18,22 @@ const handleGenerate = async () => {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        prompt: promptText.value,
+        prompt: store.promptText,
         provider: 'deepseek-r1'
       }),
     });
 
     const data = await response.json();
     if (data.xml_code) {
-      generatedCode.value = data.xml_code;
+      store.finishGeneration(data.xml_code);
     }
   } catch (error) {
     console.error('生成失败：', error);
     alert('生成失败，请联系管理员');
   } finally {
-    isGenerating.value = false;
+    store.isGenerating = false;
   }
 };
-
-const generatedCode = ref(`<mxfile>
-  <diagram id="mock-diagram">
-    <!-- 这里是生成的代码 -->
-  </diagram>
-</mxfile>`);
 </script>
 
 <template>
@@ -70,14 +66,14 @@ const generatedCode = ref(`<mxfile>
       <div class="mb-4">
         <div class="relative">
           <textarea
-            v-model="promptText"
+            v-model="store.promptText"
             placeholder="输入你的需求，例如：做一个详细的DeepSeekR1模型框架图..."
             class="w-full h-32 p-3 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
           ></textarea>
 
           <button 
             @click="handleGenerate"
-            :disabled="isGenerating"
+            :disabled="store.isGenerating"
             class="absolute bottom-3 right-3 p-1.5 bg-gray-900 text-white rounded-md hover:bg-gray-700 transition-colors">
             <Sparkles class="w-4 h-4" />
           </button>
@@ -100,7 +96,7 @@ const generatedCode = ref(`<mxfile>
         </button>
     </div>
     <div class="flex-1 bg-gray-50 rounded-lg border border-gray-200 p-3 overflow-auto font-mono text-xs text-gray-600">
-      <pre>{{ generatedCode }}</pre>
+      <pre>{{ store.generatedCode }}</pre>
     </div>
   </aside>
 </template>
