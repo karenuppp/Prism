@@ -29,11 +29,48 @@ const handleGenerate = async () => {
     }
   } catch (error) {
     console.error('生成失败：', error);
-    alert('生成失败，请联系管理员');
+    alert(`生成失败，报错：${error}`);
   } finally {
     store.isGenerating = false;
   }
 };
+
+const handleOptimize = async () => {
+  if(!store.generatedCode) {
+    alert('先AI或手工绘制一个图表再优化！');
+    return;
+  }
+
+  if(!store.promptText.trim()) {
+    alert('请输入优化需求！');
+    return;
+  }
+
+  store.startGeneration();
+  try {
+    const response = await fetch('/generate', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        prompt: store.promptText,
+        provider: 'deepseek-r1'
+      }),
+    });
+
+    const data = await response.json();
+    if (data.xml_code) {
+      store.finishGeneration(data.xml_code);
+    }
+  } catch (error) {
+    console.error('优化失败：', error);
+    alert(`优化失败，报错：${error}`);
+  } finally {
+    store.isGenerating = false;
+  }
+};
+
 </script>
 
 <template>
@@ -86,7 +123,9 @@ const handleGenerate = async () => {
           <Eraser class="w-4 h-4 mb-1" />
           <span class="text-xs">清除</span>
         </button>
-        <button class="col-span-1 flex flex-col items-center justify-center p-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors shadow-sm">
+        <button 
+          @click="handleOptimize"
+          class="col-span-1 flex flex-col items-center justify-center p-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors shadow-sm">
           <Wand2 class="w-4 h-4 mb-1" />
           <span class="text-xs">优化</span>
         </button>
