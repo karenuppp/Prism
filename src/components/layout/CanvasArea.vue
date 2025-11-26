@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, onMounted, onUnmounted, watch } from 'vue';
 import { useAppStore } from '../../stores/appStore';
 
 const store = useAppStore();
@@ -14,6 +14,7 @@ const handleMessage = (event: MessageEvent) => {
     } else if (msg.event === 'autosave' || msg.event === 'save') {
       if (msg.xml) {
         store.generatedCode = msg.xml;
+        console.log('图表已同步到Store');
       }
     }
   } catch (e) {
