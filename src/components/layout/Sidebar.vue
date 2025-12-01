@@ -1,16 +1,28 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Sparkles, Eraser, Wand2, Play } from 'lucide-vue-next';
+import { Sparkles, Eraser, Wand2, Play, Square } from 'lucide-vue-next';
 import { useAppStore} from '../../stores/appStore';
 
 
 const activeTab = ref<'text' | 'file' | 'image'>('text');
 const store = useAppStore();
+let abortController: AbortController | null = null;
 
 const handleGenerate = async () => {
   if (!store.promptText.trim()) return;
 
+  if (store.isGenerating) {
+    if (abortController) {
+      abortController.abort();
+      abortController = null;
+    }
+    store.isGenerating = false;
+    return;
+  }
+
   store.startGeneration();
+  abortController = new AbortController();
+
   try {
     const response = await fetch('/generate', {
       method: 'POST',
@@ -21,6 +33,7 @@ const handleGenerate = async () => {
         prompt: store.promptText,
         provider: 'deepseek-r1'
       }),
+      signal: abortController.signal
     });
 
     const data = await response.json();
@@ -55,6 +68,7 @@ const handleOptimize = async () => {
       },
       body: JSON.stringify({
         prompt: store.promptText,
+        current_xml: store.generatedCode,
         provider: 'deepseek-r1'
       }),
     });
@@ -110,9 +124,23 @@ const handleOptimize = async () => {
 
           <button 
             @click="handleGenerate"
-            :disabled="store.isGenerating"
-            class="absolute bottom-3 right-3 p-1.5 bg-gray-900 text-white rounded-md hover:bg-gray-700 transition-colors">
-            <Sparkles class="w-4 h-4" />
+            class="absolute bottom-3 right-3 group"
+          >
+            <span 
+              v-if="store.isGenerating" 
+              class="absolute inset-0 rounded-md bg-red-500 opacity-75 animate-ping"
+            ></span>
+            <div 
+              :class="[
+                'relative flex items-center justify-center p-1.5 rounded-md transition-all duration-300 shadow-sm',
+                store.isGenerating 
+                  ? 'bg-red-600 text-white hover:bg-red-700' 
+                  : 'bg-gray-900 text-white hover:bg-gray-700 hover:scale-105'
+              ]"
+            >
+              <Square v-if="store.isGenerating" class="w-4 h-4 fill-current" />
+              <Sparkles v-else class="w-4 h-4" />
+            </div>
           </button>
 
         </div>
