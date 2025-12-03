@@ -22,7 +22,8 @@ const handleMessage = (event: MessageEvent) => {
   }
 };
 
-watch(() => store.generatedCode, (newXml) => {
+watch(() => store.applyVersion, () => {
+  const newXml = store.generatedCode;
   if (newXml && iframeRef.value && iframeRef.value.contentWindow) {
     iframeRef.value.contentWindow.postMessage(JSON.stringify({
       action: 'load',
